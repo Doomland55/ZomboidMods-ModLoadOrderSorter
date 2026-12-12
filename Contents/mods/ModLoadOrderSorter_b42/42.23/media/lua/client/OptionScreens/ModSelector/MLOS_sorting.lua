@@ -55,7 +55,7 @@ local function getSRDataText(modId, loadAfter, loadBefore, incompatibleMods, loa
 end
 
 function ModSorter:addSortingRule(modId, loadAfter, loadBefore, incompatibleMods, loadfirst, loadlast, category)
-	local file = modStorage:writer(RULES_FILE)
+	local file = modStorage:appender(RULES_FILE)
 	if file == nil then return end
 
 	local text = getSRDataText(modId, loadAfter, loadBefore, incompatibleMods, loadfirst, loadlast, category)
