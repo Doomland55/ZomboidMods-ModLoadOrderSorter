@@ -192,7 +192,8 @@ function Refr_Utils:getModsIDs(activeModsItems)
 	local modIDs = {}
     local workshopIDs = {}
     for _, item in ipairs(activeModsItems) do
-		table.insert(modIDs, item.item.modID or item.item.modId or "")
+		local itemId = item.item.modID or item.item.modId or ""
+		table.insert(modIDs, itemId)
 
 		local workshopId = self:getWorkshopId(item.item.modInfo)
         if workshopId and workshopId ~= "" then
