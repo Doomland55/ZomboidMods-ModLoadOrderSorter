@@ -183,25 +183,33 @@ function Refr_Utils:getWorkshopId(modInfo)
     local workshopId = modInfo:getWorkshopID()
     if not workshopId or workshopId == "" then
         local dir = modInfo:getDir()
-        return dir:match("108600\\(%d+)\\")
+        return dir:match("108600\\(%d+)\\") or dir:match("108600/(%d+)/")
     end
 	return workshopId
 end
 
-function Refr_Utils:getModsIDs(activeModsItems)
+function Refr_Utils:getModsIDs(activeModsItems, MLOSrequired)
 	local modIDs = {}
     local workshopIDs = {}
+	local missingIDs = {}
     for _, item in ipairs(activeModsItems) do
 		local itemId = item.item.modID or item.item.modId or ""
 		table.insert(modIDs, itemId)
 
-		local workshopId = self:getWorkshopId(item.item.modInfo)
-        if workshopId and workshopId ~= "" then
-            self:MergeTablesDedup(workshopIDs, {workshopId})
-        else
-            pcall(function(modId) error("\n[MLOS] Mod " .. modId .. " not found. Subscribe to the missing mod or save changes to the server configuration (missing mods will be removed from the mod list).") end, itemId)
-        end
+		if MLOSrequired or itemId ~= "ModLoadOrderSorter_b42" then   -- Do not upload ModLoadOrderSorter to the Server
+			local workshopId = self:getWorkshopId(item.item.modInfo)
+			if workshopId and workshopId ~= "" then
+				self:MergeTablesDedup(workshopIDs, {workshopId})
+			else
+				missingIDs[#missingIDs+1] = itemId
+			end
+		end
     end
+
+	if not Refr_Utils:tableIsEmpty(missingIDs) then 
+		pcall(function(modsIds) error("\n[MLOS] Mods: { " .. table.concat(modsIds, ", ") .. " } not found. Subscribe to the missing mods or save changes to the server configuration (missing mods will be removed from the mod list).") end, missingIDs)
+	end
+
 	return modIDs, workshopIDs
 end
 
