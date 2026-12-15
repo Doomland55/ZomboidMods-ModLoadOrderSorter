@@ -192,10 +192,10 @@ function Refr_Utils:getModsIDs(activeModsItems)
 	local modIDs = {}
     local workshopIDs = {}
     for _, item in ipairs(activeModsItems) do
-        local workshopId = self:getWorkshopId(item.item.modInfo)
-		local itemId = item.item.modID or item.item.modId or ""
+		table.insert(modIDs, item.item.modID or item.item.modId or "")
+
+		local workshopId = self:getWorkshopId(item.item.modInfo)
         if workshopId and workshopId ~= "" then
-            table.insert(modIDs, itemId)
             self:MergeTablesDedup(workshopIDs, {workshopId})
         else
             pcall(function(modId) error("\n[MLOS] Mod " .. modId .. " not found. Subscribe to the missing mod or save changes to the server configuration (missing mods will be removed from the mod list).") end, itemId)
