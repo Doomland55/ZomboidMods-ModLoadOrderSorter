@@ -191,6 +191,7 @@ end
 function Refr_Utils:getModsIDs(activeModsItems, MLOSrequired)
 	local modIDs = {}
     local workshopIDs = {}
+	local missingIDs = {}
     for _, item in ipairs(activeModsItems) do
 		local itemId = item.item.modID or item.item.modId or ""
 		table.insert(modIDs, itemId)
@@ -200,10 +201,15 @@ function Refr_Utils:getModsIDs(activeModsItems, MLOSrequired)
 			if workshopId and workshopId ~= "" then
 				self:MergeTablesDedup(workshopIDs, {workshopId})
 			else
-				pcall(function(modId) error("\n[MLOS] Mod " .. modId .. " not found. Subscribe to the missing mod or save changes to the server configuration (missing mods will be removed from the mod list).") end, itemId)
+				missingIDs[#missingIDs+1] = itemId
 			end
 		end
     end
+
+	if not Refr_Utils:tableIsEmpty(missingIDs) then 
+		pcall(function(modsIds) error("\n[MLOS] Mods: { " .. table.concat(modsIds, ", ") .. " } not found. Subscribe to the missing mods or save changes to the server configuration (missing mods will be removed from the mod list).") end, missingIDs)
+	end
+
 	return modIDs, workshopIDs
 end
 
