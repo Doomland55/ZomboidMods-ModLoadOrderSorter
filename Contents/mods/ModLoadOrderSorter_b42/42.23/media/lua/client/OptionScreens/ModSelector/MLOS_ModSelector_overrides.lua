@@ -154,7 +154,7 @@ function ModLoadOrderPanelOverride:autoSort()
     local origCount = #items
     if origCount ~= #targetOrder then
         local origMods = {}; for i=1, origCount do origMods[#origMods+1] = items[i].item.modId end
-        error(string.format("The length of the sorted list of mods does not match the original: Original list (%s): %s . Sorted list (%s): %s", origCount, table.concat(origMods, ", "), #targetOrder, table.concat(targetOrder, ", ") ))
+        error(string.format("The length of the sorted list of mods does not match the original: Original list (%s): { %s } . Sorted list (%s): { %s }", origCount, table.concat(origMods, ", "), #targetOrder, table.concat(targetOrder, ", ") ))
     end
     
     -- apply mods order
