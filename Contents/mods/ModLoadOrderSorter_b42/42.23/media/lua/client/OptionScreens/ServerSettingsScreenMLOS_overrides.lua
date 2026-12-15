@@ -11,6 +11,8 @@
 --- This mod has no dependencies
 ---
 require "OptionScreens/ServerSettingsScreen"
+if ServerSettingsScreen == nil then return end
+
 local utils = require('OptionScreens/ModSelector/Refr_utils')
 
 local rulesTexture = getTexture("media/ui/MLOS_From_Client.png")
@@ -221,7 +223,13 @@ end
 --================================================
 
 local function applyOverrides()
-    local pageEdit = ServerSettingsScreen.instance.pageEdit
+    local instance = ServerSettingsScreen.instance
+    if instance == nil or instance.MLOS_overrides_applied == true then return end
+
+    local pageEdit = instance.pageEdit
+    if pageEdit == nil then return end
+    instance.MLOS_overrides_applied = true
+    
     overrideOnButtonCancel(pageEdit)
     overrideOnButtonSave(pageEdit)
     pageEdit.onPanelChange = function(self, ...) newPageEditOnPanelChange(self) end
