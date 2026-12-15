@@ -148,6 +148,15 @@ end
 function ModLoadOrderPanelOverride:autoSort()
     -- Sort mods  (targetOrder is an array of modId)
     local targetOrder = MLOS_sorting:SortModsOrder(self.modList.items)
+
+    --verify that the number of mods has not changed
+    local items = self.modList.items
+    local origCount = #items
+    if origCount ~= #targetOrder then
+        local origMods = {}; for i=1, origCount do origMods[#origMods+1] = items[i].item.modId end
+        error(string.format("The length of the sorted list of mods does not match the original: Original list (%s): %s . Sorted list (%s): %s", origCount, table.concat(origMods, ", "), #targetOrder, table.concat(targetOrder, ", ") ))
+    end
+    
     -- apply mods order
     local newItems = {}
     for i, val in ipairs(targetOrder) do
